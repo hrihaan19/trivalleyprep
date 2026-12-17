@@ -20,57 +20,40 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="process" className="relative z-10 py-28 px-6 bg-surface border-t border-white/[0.05]">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}
-          className="mb-16"
+    <section id="process" className="bg-white py-24 lg:py-28">
+      <div className="page">
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }}
+          className="h-section mb-10"
         >
-          <p className="font-dm text-zinc-500 text-[11px] tracking-[0.4em] uppercase mb-4 font-semibold">The process</p>
-          <h2 className="font-syne font-black text-white leading-none" style={{ fontSize: 'clamp(2.8rem, 6vw, 5.5rem)' }}>
-            How It Works.
-          </h2>
-        </motion.div>
+          How it works.<br /><span>The process.</span>
+        </motion.h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {STEPS.map((step, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.7, delay: i * 0.12 }}
-              className="group relative bg-card border border-white/[0.08] p-10 hover:border-accent/40 transition-all duration-400 overflow-hidden"
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="card p-8"
             >
-              <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-accent group-hover:w-full transition-all duration-600 pointer-events-none" />
-              <div className="relative">
-                <div className="absolute -top-2 -right-2 font-syne font-black text-[6rem] leading-none text-white/[0.03] select-none pointer-events-none">
-                  {step.num}
-                </div>
-                <div className="w-10 h-10 border border-accent/30 flex items-center justify-center text-accent mb-8 group-hover:border-accent/60 transition-colors duration-300">
+              <div className="flex items-center justify-between mb-16">
+                <div className="w-10 h-10 rounded-full bg-tint border border-line flex items-center justify-center text-ink">
                   {step.icon}
                 </div>
-                <p className="font-dm text-xs tracking-[0.3em] uppercase text-zinc-600 mb-3 font-semibold">Step {step.num}</p>
-                <h3 className="font-syne font-bold text-white text-xl mb-3">{step.title}</h3>
-                <p className="font-dm text-zinc-500 text-sm leading-relaxed">{step.desc}</p>
+                <span className="text-sm text-muted">Step {step.num}</span>
               </div>
+              <h3 className="h-card mb-2">{step.title}</h3>
+              <p className="text-sm font-light leading-relaxed text-body">{step.desc}</p>
             </motion.div>
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-14 flex justify-center"
-        >
-          <a href="#contact"
-            className="group inline-flex items-center gap-3 bg-accent text-surface font-syne font-bold text-sm px-10 py-4 hover:bg-[#29B6F6] transition-colors duration-300">
-            Start with a Free Call
-            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
-          </a>
-        </motion.div>
+        <div className="mt-12 flex justify-center">
+          <a href="#contact" className="btn-primary">Start with a free call</a>
+        </div>
       </div>
     </section>
   );

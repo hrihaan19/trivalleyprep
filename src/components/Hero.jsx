@@ -1,151 +1,102 @@
-import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
 import { motion } from 'framer-motion';
 
-export default function Hero() {
-  const canvasRef = useRef(null);
-  const mouseRef = useRef({ x: 0, y: 0 });
-  const targetRef = useRef({ x: 0, y: 0 });
+const CITIES = ['Dublin', 'Pleasanton', 'San Ramon', 'Livermore', 'Danville', 'Alamo', 'Castro Valley', 'Fremont', 'Walnut Creek'];
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.z = 7;
+const fade = (delay) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+});
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const icoGeo = new THREE.IcosahedronGeometry(2.4, 1);
-    const icoMat = new THREE.MeshBasicMaterial({ color: 0x42c2ff, wireframe: true, transparent: true, opacity: 0.5 });
-    const ico = new THREE.Mesh(icoGeo, icoMat);
-    ico.position.set(2.6, 0, 0);
-    scene.add(ico);
-
-    const fillGeo = new THREE.IcosahedronGeometry(2.32, 1);
-    const fillMat = new THREE.MeshBasicMaterial({ color: 0x42c2ff, transparent: true, opacity: 0.04 });
-    const fill = new THREE.Mesh(fillGeo, fillMat);
-    fill.position.copy(ico.position);
-    scene.add(fill);
-
-    const PARTICLE_COUNT = 900;
-    const positions = new Float32Array(PARTICLE_COUNT * 3);
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      positions[i * 3]     = (Math.random() - 0.5) * 50;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 50;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0x89d9ff, size: 0.044, transparent: true, opacity: 0.3, sizeAttenuation: true });
-    const particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
-
-    const onMouseMove = (e) => {
-      targetRef.current.x = (e.clientX / window.innerWidth - 0.5) * 1.4;
-      targetRef.current.y = -(e.clientY / window.innerHeight - 0.5) * 1.4;
-    };
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    };
-    window.addEventListener('resize', onResize);
-
-    const clock = new THREE.Clock();
-    let raf;
-    const animate = () => {
-      raf = requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-      mouseRef.current.x += (targetRef.current.x - mouseRef.current.x) * 0.04;
-      mouseRef.current.y += (targetRef.current.y - mouseRef.current.y) * 0.04;
-      ico.rotation.x = t * 0.17 + mouseRef.current.y * 0.1;
-      ico.rotation.y = t * 0.29 + mouseRef.current.x * 0.1;
-      fill.rotation.copy(ico.rotation);
-      const float = Math.sin(t * 0.55) * 0.2;
-      ico.position.y = float;
-      fill.position.y = float;
-      particles.rotation.y = t * 0.016;
-      particles.rotation.x = t * 0.008;
-      renderer.render(scene, camera);
-    };
-    animate();
-
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('resize', onResize);
-      [icoGeo, fillGeo, pGeo, icoMat, fillMat, pMat].forEach(o => o.dispose());
-      renderer.dispose();
-    };
-  }, []);
-
+function HeroVisual() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-surface">
-      <canvas ref={canvasRef} className="absolute inset-0 z-0" />
-      <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-surface via-surface/75 to-transparent" />
-      <div className="absolute bottom-0 inset-x-0 h-32 z-[1] pointer-events-none bg-gradient-to-t from-surface to-transparent" />
+    <div className="relative w-full max-w-[520px] mx-auto lg:ml-auto lg:mr-0 flex flex-col gap-3 p-4 sm:block sm:p-0 sm:aspect-square">
+      {/* soft wash behind the cards */}
+      <div className="absolute inset-0 rounded-[28px]"
+        style={{ background: 'radial-gradient(120% 90% at 20% 10%, #E4E6FB 0%, #EEF0FB 45%, rgba(248,249,252,0) 75%)' }} />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-28 pb-20">
-        <motion.p
-          className="font-dm text-accent text-[11px] tracking-[0.4em] uppercase mb-8 font-semibold"
-          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-        >
-          Dublin, CA · Tri-Valley Prep
-        </motion.p>
+      {/* Score card */}
+      <motion.div {...fade(0.35)} className="card-raised relative sm:absolute sm:left-[6%] sm:right-[12%] sm:top-[5%] p-6">
+        <div className="flex items-center justify-between mb-5">
+          <span className="text-sm text-muted">SAT score</span>
+          <span className="pill">+360 points</span>
+        </div>
+        <div className="flex items-baseline gap-3 text-ink" style={{ letterSpacing: '-0.03em' }}>
+          <span className="text-2xl text-muted">1180</span>
+          <svg className="w-5 h-5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+          <span className="text-[52px] leading-none">1540</span>
+        </div>
+        <svg viewBox="0 0 320 90" className="w-full mt-5" fill="none" aria-hidden="true">
+          <path d="M0 89.5H320M0 59.5H320M0 29.5H320" stroke="rgba(17,17,23,0.08)" />
+          <path d="M4 78C50 74 70 66 108 60C150 53 168 44 206 34C246 23 270 16 316 8" stroke="#111117" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="4" cy="78" r="4" fill="#fff" stroke="#111117" strokeWidth="2" />
+          <circle cx="316" cy="8" r="4" fill="#111117" />
+        </svg>
+        <p className="text-xs text-muted mt-4">Rithvik J. · Junior, Emerald High School</p>
+      </motion.div>
 
-        <motion.h1
-          className="font-syne font-black leading-[0.88] text-white mb-9"
-          style={{ fontSize: 'clamp(3.4rem, 9vw, 8rem)' }}
-          initial={{ opacity: 0, y: 44 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        >
-          Build Your Edge.<br />
-          <span className="text-accent">Score Higher.</span>
-        </motion.h1>
+      {/* Cohort card */}
+      <motion.div {...fade(0.5)} className="card-raised relative sm:absolute sm:right-0 sm:bottom-0 sm:w-[56%] p-5">
+        <p className="text-sm text-muted mb-3">Summer cohort</p>
+        <ul className="space-y-2.5 text-sm text-ink">
+          {['3 weeks per cohort', '10 hours of instruction', 'Online, flexible sessions'].map((t) => (
+            <li key={t} className="flex items-center gap-2.5">
+              <span className="w-4 h-4 rounded-full bg-ink flex items-center justify-center flex-shrink-0">
+                <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </span>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
 
-        <motion.p
-          className="font-dm text-zinc-400 text-lg md:text-xl leading-relaxed max-w-[420px] mb-12"
-          initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55 }}
-        >
-          Expert SAT prep and Integrated Math tutoring for
-          Tri-Valley students who want real results.
-        </motion.p>
+      {/* Grade chip */}
+      <motion.div {...fade(0.62)} className="card-raised relative sm:absolute sm:left-0 sm:bottom-[9%] px-5 py-4">
+        <p className="text-xs text-muted mb-1">Integrated Math 1</p>
+        <p className="text-[22px] leading-7 text-ink" style={{ letterSpacing: '-0.02em' }}>C → A</p>
+      </motion.div>
+    </div>
+  );
+}
 
-        <motion.div
-          className="flex flex-wrap gap-4"
-          initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.7 }}
-        >
-          <a href="#contact"
-            className="group inline-flex items-center gap-3 bg-accent text-surface font-syne font-bold text-sm px-8 py-4 hover:bg-[#29B6F6] transition-colors duration-300">
-            Book a Free Intro Call
-            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
-          </a>
-          <a href="#edge"
-            className="inline-flex items-center border border-white/20 text-zinc-400 font-dm text-sm px-8 py-4 hover:border-accent hover:text-accent transition-all duration-300">
-            See The Edge
-          </a>
-        </motion.div>
+export default function Hero() {
+  return (
+    <section className="relative bg-tint pt-[72px]">
+      <div className="px-6 lg:px-[60px] py-20 lg:py-0 lg:min-h-[678px] grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+        <div className="max-w-[600px]">
+          <motion.p {...fade(0.1)} className="pill mb-7">Dublin, CA · Tri-Valley Prep</motion.p>
 
-        <motion.div
-          className="absolute bottom-10 left-6 flex flex-col items-center"
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 0.8 }}
-        >
-          <motion.div
-            className="w-px h-14 bg-gradient-to-b from-accent/50 to-transparent"
-            animate={{ scaleY: [1, 0.4, 1] }}
-            transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
-            style={{ originY: 0 }}
-          />
-        </motion.div>
+          <motion.h1 {...fade(0.2)} className="h-display mb-6">
+            Build your edge.<br />
+            <span>Score higher.</span>
+          </motion.h1>
+
+          <motion.p {...fade(0.3)} className="text-lg md:text-[19px] leading-[1.55] text-ink max-w-[520px] mb-10">
+            Expert SAT prep and Integrated Math tutoring for
+            Tri-Valley students who want real results.
+          </motion.p>
+
+          <motion.div {...fade(0.4)} className="flex flex-wrap gap-2.5">
+            <a href="#contact" className="btn-primary">Book a free intro call</a>
+            <a href="#edge" className="btn-outline">See the edge</a>
+          </motion.div>
+        </div>
+
+        <HeroVisual />
+      </div>
+
+      {/* Service-area strip */}
+      <div className="bg-white border-t border-line">
+        <div className="page py-7 flex flex-wrap items-center justify-center gap-x-9 gap-y-3">
+          <span className="text-sm text-ink">Serving the Tri-Valley &amp; East Bay</span>
+          {CITIES.map((c) => (
+            <span key={c} className="text-sm text-muted">{c}</span>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -10,7 +10,7 @@ import Contact from './components/Contact';
 
 export default function App() {
   return (
-    <main className="bg-surface min-h-screen text-zinc-100 overflow-x-hidden">
+    <main className="bg-white min-h-screen text-ink overflow-x-hidden">
       <Navbar />
       <Hero />
       <TheEdge />
