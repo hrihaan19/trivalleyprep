@@ -12,7 +12,7 @@ const PROGRAMS = [
       'Grammar & conventions by rule, not by feel',
       'Weekly full-length practice test reviews',
     ],
-    note: 'Taught by tutors who scored 1540–1560 on the SAT.',
+    note: 'Taught by tutors who scored 1500–1520 on the SAT.',
     highlight: true,
   },
   {

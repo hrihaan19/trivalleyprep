@@ -20,10 +20,10 @@ function CountUp({ to, duration = 2000 }) {
 
 const STATS = [
   {
-    display: 'text', value: '1560+',
+    display: 'text', value: '1500+',
     sub: '800 in Math & English',
     label: 'All Tutors Scored',
-    desc: "Every tutor on our team scored 1560 or higher on the SAT — with 800s across both Math and English sections. You're being coached by people who've mastered the full test.",
+    desc: "Every tutor on our team scored 1500 or higher on the SAT — with 800s across both Math and English sections. You're being coached by people who've mastered the full test.",
   },
   {
     display: 'text', value: 'Desmos', sub: '& Pattern Specialists',
