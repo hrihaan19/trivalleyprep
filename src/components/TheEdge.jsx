@@ -38,45 +38,35 @@ const STATS = [
 ];
 
 function StatCard({ stat, index }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
   return (
     <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 36 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: index * 0.12 }}
-      className="group relative bg-card border border-white/[0.08] p-10 hover:border-accent/50 transition-all duration-400 overflow-hidden"
+      initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="card p-8 flex flex-col"
     >
-      <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-accent group-hover:w-full transition-all duration-600 pointer-events-none" />
-      <div className="relative">
-        <div className="font-syne font-black text-white leading-none mb-2" style={{ fontSize: 'clamp(3.5rem, 7vw, 5rem)' }}>
-          {stat.display === 'number' ? <CountUp to={stat.value} /> : stat.value}
-        </div>
-        {stat.sub && <div className="font-syne text-zinc-600 text-xl mb-2">{stat.sub}</div>}
-        <div className="font-syne font-semibold text-zinc-300 text-base mb-5">{stat.label}</div>
-        <div className="w-6 h-px bg-accent/40 mb-5" />
-        <p className="font-dm text-zinc-500 text-sm leading-relaxed">{stat.desc}</p>
+      <div className="text-ink leading-none mb-3" style={{ fontSize: 'clamp(2.5rem, 4.4vw, 3.25rem)', letterSpacing: '-0.03em' }}>
+        {stat.display === 'number' ? <CountUp to={stat.value} /> : stat.value}
       </div>
+      <div className="text-sm text-muted min-h-[20px] mb-12">{stat.sub}</div>
+      <h3 className="h-card mb-2">{stat.label}</h3>
+      <p className="text-sm font-light leading-relaxed text-body">{stat.desc}</p>
     </motion.div>
   );
 }
 
 export default function TheEdge() {
   return (
-    <section id="edge" className="relative z-10 py-28 px-6 bg-surface">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}
-          className="mb-16"
+    <section id="edge" className="bg-white py-24 lg:py-28">
+      <div className="page">
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }}
+          className="h-section mb-10 max-w-3xl"
         >
-          <p className="font-dm text-zinc-500 text-[11px] tracking-[0.4em] uppercase mb-4 font-semibold">Why it works</p>
-          <h2 className="font-syne font-black text-white leading-none" style={{ fontSize: 'clamp(2.8rem, 6vw, 5.5rem)' }}>
-            The Edge.
-          </h2>
-        </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          The edge.<br /><span>Why it works.</span>
+        </motion.h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {STATS.map((s, i) => <StatCard key={i} stat={s} index={i} />)}
         </div>
       </div>

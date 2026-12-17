@@ -1,5 +1,34 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import Logo from './Logo';
+
+const POINTS = ['Dublin, CA & Tri-Valley area', 'Online sessions available everywhere', 'Flexible scheduling around school', 'Free intro call — no obligation'];
+
+const CITIES = [
+  'Dublin, CA', 'Pleasanton, CA', 'San Ramon, CA', 'Livermore, CA',
+  'Danville, CA', 'Alamo, CA', 'Castro Valley, CA', 'Fremont, CA', 'Walnut Creek, CA',
+];
+
+const FOOTER_COLS = [
+  {
+    title: 'Programs',
+    links: [
+      { label: 'Digital SAT', href: '#services' },
+      { label: 'Integrated Math 1', href: '#services' },
+      { label: 'Integrated Math 2', href: '#services' },
+    ],
+  },
+  {
+    title: 'Tri-Valley Prep',
+    links: [
+      { label: 'The Edge', href: '#edge' },
+      { label: 'Process', href: '#process' },
+      { label: 'Tutors', href: '#tutors' },
+      { label: 'Reviews', href: '#testimonials' },
+      { label: 'Book a call', href: '#contact' },
+    ],
+  },
+];
 
 export default function Contact() {
   useEffect(() => {
@@ -11,72 +40,96 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" className="relative z-10 py-28 px-6 bg-surface border-t border-white/[0.05]">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+    <>
+      <div className="band" />
+      <section id="contact" className="bg-tint pt-20 pb-24 lg:pb-28">
+        <div className="page">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }}
+              className="lg:pt-10"
+            >
+              <h2 className="h-display mb-6">
+                Book your session.<br /><span>Get started.</span>
+              </h2>
+              <p className="text-lg leading-[1.55] text-ink max-w-md mb-10">
+                Start with a free 15-minute intro call. We'll map out where you are,
+                where you need to be, and exactly how to close the gap.
+              </p>
 
-          {/* Left */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }}
-          >
-            <p className="font-dm text-zinc-500 text-[11px] tracking-[0.4em] uppercase mb-4 font-semibold">Get started</p>
-            <h2 className="font-syne font-black text-white leading-none mb-8" style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5rem)' }}>
-              Book Your<br /><span className="text-accent">Session.</span>
-            </h2>
-            <p className="font-dm text-zinc-500 text-base leading-relaxed max-w-sm mb-10">
-              Start with a free 15-minute intro call. We'll map out where you are,
-              where you need to be, and exactly how to close the gap.
-            </p>
+              <ul className="space-y-3.5">
+                {POINTS.map(item => (
+                  <li key={item} className="flex items-center gap-3">
+                    <span className="w-4 h-4 rounded-full bg-ink flex items-center justify-center flex-shrink-0">
+                      <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                    </span>
+                    <span className="text-sm text-body">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
 
-            <ul className="space-y-4">
-              {['Dublin, CA & Tri-Valley area', 'Online sessions available everywhere', 'Flexible scheduling around school', 'Free intro call — no obligation'].map(item => (
-                <li key={item} className="flex items-center gap-4">
-                  <div className="w-6 h-px bg-accent flex-shrink-0" />
-                  <span className="font-dm text-zinc-500 text-sm">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Right — Calendly embed */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, delay: 0.15 }}
-          >
-            <div
-              className="calendly-inline-widget"
-              data-url="https://calendly.com/trivalleyprep26/intro-call?hide_gdpr_banner=1&background_color=1f1f25&text_color=e4e4e7&primary_color=42c2ff"
-              style={{ minWidth: '320px', height: '700px' }}
-            />
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, delay: 0.1 }}
+              className="card-raised overflow-hidden"
+            >
+              <div
+                className="calendly-inline-widget"
+                data-url="https://calendly.com/trivalleyprep26/intro-call?hide_gdpr_banner=1&background_color=ffffff&text_color=111117&primary_color=111117"
+                style={{ minWidth: '320px', height: '700px' }}
+              />
+            </motion.div>
+          </div>
         </div>
+      </section>
+      <div className="band" />
 
-        {/* Service areas footer — keyword-rich, visible to Google */}
-        <div className="mt-28 pt-10 border-t border-white/[0.05]">
-          <div className="mb-10">
-            <p className="font-dm text-zinc-600 text-[11px] tracking-[0.35em] uppercase mb-5 font-semibold">Serving the Tri-Valley &amp; East Bay</p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {[
-                'Dublin, CA', 'Pleasanton, CA', 'San Ramon, CA', 'Livermore, CA',
-                'Danville, CA', 'Alamo, CA', 'Castro Valley, CA', 'Fremont, CA', 'Walnut Creek, CA',
-              ].map(city => (
-                <span key={city} className="font-dm text-zinc-600 text-xs">{city}</span>
-              ))}
+      {/* Footer — service areas stay visible for search */}
+      <footer className="bg-white pt-20 pb-12">
+        <div className="page">
+          <div className="grid grid-cols-2 lg:grid-cols-[1fr_1fr_1.4fr_1.2fr] gap-x-8 gap-y-12">
+            {FOOTER_COLS.map(col => (
+              <div key={col.title}>
+                <p className="text-sm text-ink mb-4">{col.title}</p>
+                <ul className="space-y-2.5">
+                  {col.links.map(l => (
+                    <li key={l.label}>
+                      <a href={l.href} className="text-sm text-muted hover:text-ink transition-colors duration-200">{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <div className="col-span-2 lg:col-span-1">
+              <p className="text-sm text-ink mb-4">Serving the Tri-Valley &amp; East Bay</p>
+              <div className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+                {CITIES.map(city => (
+                  <span key={city} className="text-sm text-muted">{city}</span>
+                ))}
+              </div>
             </div>
-            <p className="font-dm text-zinc-700 text-xs mt-4 max-w-lg leading-relaxed">
+
+            <div className="col-span-2 lg:col-span-1 flex flex-col lg:items-end lg:text-right">
+              <Logo />
+              <p className="text-[19px] leading-7 text-ink mt-5 max-w-[260px]" style={{ letterSpacing: '-0.02em' }}>
+                SAT tutoring &amp; math tutoring for Tri-Valley students.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-16 pt-6 border-t border-line flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <p className="text-xs text-muted max-w-xl leading-relaxed">
               SAT tutoring &amp; Integrated Math (IM1 / IM2) for high school and middle school students across the Tri-Valley. Summer cohorts, daily morning sessions, flexible attendance. Online sessions available everywhere.
             </p>
-          </div>
-
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="font-syne font-medium text-zinc-600 text-sm">
-              © 2026 <span className="text-accent">Tri-Valley Prep</span> · Dublin, CA
-            </p>
-            <p className="font-dm text-zinc-700 text-xs">SAT tutoring &amp; math tutoring for Tri-Valley students.</p>
+            <p className="text-xs text-muted whitespace-nowrap">© 2026 Tri-Valley Prep · Dublin, CA</p>
           </div>
         </div>
-      </div>
-    </section>
+      </footer>
+    </>
   );
 }
